@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ActionForge AI | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body data-theme="dark">
+    <!-- Fluid Animated Background -->
+    <div class="fluid-bg">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+    </div>
+
+    <!-- Futuristic Floating Layout -->
+    <div class="floating-app">
+
+        <!-- SIDEBAR -->
+        <aside class="glass-card modern-sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-bolt"></i></div>
+                <span>ActionForge</span>
+            </div>
+
+            <div class="memory-container">
+                <div class="memory-header">
+                    <h3>Session Memory</h3>
+                    <button class="icon-btn tooltip" data-tip="Clear Memory" onclick="clearMemory()">
+                        <i class="fa-solid fa-eraser"></i>
+                    </button>
+                </div>
+                <ul id="memoryList" class="memory-list"></ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="icon-btn round-btn" onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="/" class="icon-btn round-btn" title="Exit to Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN WINDOW -->
+        <main class="glass-card main-dashboard">
+            <header class="top-bar">
+                <div class="header-titles">
+                    <h2>Strategy Sandbox</h2>
+                    <div class="status-badge"><span class="dot"></span> Online</div>
+                </div>
+                <div class="options-menu">
+                    <div class="pill-select-wrapper">
+                        <i class="fa-solid fa-sliders"></i>
+                        <select id="toneSelect" class="pill-select">
+                            <option value="Professional">Professional Tone</option>
+                            <option value="Action-Oriented">Action-Oriented</option>
+                            <option value="Direct">Direct & Urgent</option>
+                            <option value="Friendly">Friendly Tone</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <div id="chat" class="chat-area">
+                <div class="welcome-center">
+                    <div class="welcome-orb">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h2>AI Assistant Ready</h2>
+                    <p>Paste your meeting notes to instantly structure them.</p>
+                </div>
+            </div>
+
+            <!-- INPUT AREA -->
+            <div class="input-zone">
+                <div class="suggestions" id="suggestions">
+                    <button class="curved-chip"
+                        onclick="applySuggestion('Weekly Pipeline Review: Discussed Q3 targets. Assigned Sarah the new marketing campaign for Friday.')">
+                        Pipeline Sync
+                    </button>
+                    <button class="curved-chip"
+                        onclick="applySuggestion('Client Kickoff: Acme Corp. Need a project timeline from Emily by Monday.')">
+                        Client Kickoff
+                    </button>
+                </div>
+
+                <div class="search-pill">
+                    <textarea id="notes" placeholder="Paste meeting notes here..." rows="1" oninput="autoResize(this)"
+                        onkeydown="handleEnter(event)"></textarea>
+                    <button onclick="generate()" id="sendBtn" class="glowing-btn">
+                        <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
